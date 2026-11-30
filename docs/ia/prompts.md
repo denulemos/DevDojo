@@ -34,12 +34,15 @@ Prompt malo: "Haceme un cuento"
 
 Prompt bueno: "Hazme un cuento corto para un nene de 6 a 8 años, que tenga como protagonista a un perro y un gato, y que tenga un final feliz. Que termine con una frase alegre y motivadora. El cuento debe tener un máximo de 200 palabras y debe estar escrito en un lenguaje sencillo y comprensible para un niño de esa edad. El formato debe ser un cuento narrativo."
 
-### Formato de Salida
+- Esta claro lo que quiero que haga la IA?
+- Especifique para quien es la respuesta?
+- Di suficiente contexto?
+- Pedi el formato de salida que quiero?
+- Di restriccions utiles? Parrafos, palabras, estilo, etc?
+
+#### Formato de Salida
 
 Es necesario especificar el formato de salida que queremos, ya que la LLM puede generar una respuesta en un formato que no sea el que necesitamos, nos va a dar como respuesta lo que **generalmente le sirvio a la mayoria de las personas que le hicieron la misma pregunta**, y no lo que necesitamos nosotros.
-
-
-
 
 
 

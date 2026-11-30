@@ -16,10 +16,6 @@ Es un **patrón de renderizado**, no es un patrón de diseño. No entra en los G
 - Mayor costo, ya que se tiene que pagar por el servidor
 - Mayor tiempo de carga, ya que se tiene que esperar a que el servidor genere el HTML
 
----
-
-## **Server-Side Rendering (SSR) en React**
-
 SSR en React se utiliza generalmente con 3 herramientas: 
 
 - NextJs (El mas usado)
@@ -31,7 +27,7 @@ El flujo completo de SSR + Hydration seria el siguiente:
 `Request → Server (React render) → HTML listo → Browser pinta → JS carga → Hydration → App interactiva`
 
 
-### Qué es la hydration?
+## Hydration
 
 Hydration es el momento en el que React “cobra vida” sobre un HTML que ya existe, ya que viene del servidor, React solo se encarga de agregarle la interactivilidad.
 
@@ -68,78 +64,7 @@ useEffect(() => {
 }, [])
 ```
 
-#### React Server Components (resumen rápido)
-
-Son componentes que se ejecutan SOLO en el servidor, no llegan al navegador.
-
-- No se hidratan
-- No envian JS al cliente
-- No poseen `useState` ni `useEffect`
-- No suman JS al bundle
-
-Por ejemplo el siguiente componente:
-
-```tsx
-// app/page.tsx
-export default async function Page() {
-  const products = await fetchProducts()
-
-  return (
-    <ul>
-      {products.map(p => <li key={p.id}>{p.name}</li>)}
-    </ul>
-  )
-}
-```
-
-- Se ejecuta en el servidor
-- Puede acceder a la base de datos
-- No va al bundle del navegador
-
-Por otro lado, un Client component se veria asi
-
-```tsx
-'use client'
-
-export function Counter() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      {count}
-    </button>
-  )
-}
-```
-
-- Vive en el navegador
-- Tiene estado
-- Se hidrata
-
-Se puede realizar una mezcla de ambos
-
-```tsx
-import Counter from './Counter'
-
-export default async function Page() {
-  const data = await getData()
-
-  return (
-    <>
-      <h1>{data.title}</h1>
-      <Counter />
-    </>
-  )
-}
-```
-
-`Page` vive en el server, `Counter` se hidrata en el cliente. 
-
-Se recomiena el uso de Server Components para estructura y datos, para el resto, usar Client Components, solo donde hay interaccion. 
-
-“React Server Components allow us to move rendering and data fetching to the server, reducing client-side JavaScript and improving performance, while keeping interactivity through client components.”
-
-### React Server Components
+## React Server Components
 
 Los **React Server Components** son una forma de hacer que parte de tu app se arme en el servidor y no en el navegador. Así, el usuario recibe la página ya lista y más liviana, porque no tiene que bajar tanto JavaScript.
 
@@ -169,6 +94,4 @@ export default function ClientComponent() {
   );
 }
 ```
-
-Se usan mucho con frameworks como Next.js para que tu app sea más rápida y eficiente.
 

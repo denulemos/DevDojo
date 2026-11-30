@@ -17,6 +17,25 @@ export const data = [
 
 ---
 
+# Librería vs Framework
+
+Imagina que estás cocinando:
+
+- **Librería:** Es como tener un libro de recetas. Tú eliges qué receta usar y cuándo. Tienes el control y decides cómo organizar tu cocina. Ejemplo: **React**, **Redux**, **Lodash**.
+
+- **Framework:** Es como tener un chef jefe en tu cocina que te dice exactamente qué hacer, en qué orden y cómo organizar todo. El framework manda, tú sigues las reglas. Ejemplo: **Angular**, **Vue**, **Django**.
+
+| Característica         | Librería                | Framework                |
+|----------------------- |------------------------|--------------------------|
+| ¿Quién tiene el control? | El programador         | El framework             |
+| ¿Flexibilidad?         | Mucha                   | Menos, hay que seguir reglas |
+| ¿Estructura fija?      | No, cada proyecto puede ser distinto | Sí, todos los proyectos se parecen |
+| Ejemplos               | React, Redux, Lodash    | Angular, Vue, Django     |
+
+Por eso, dos proyectos hechos con React pueden ser muy diferentes entre sí, pero dos proyectos hechos con Angular suelen tener la misma estructura.
+
+---
+
 # ⚡ Performance
 
 El rendimiento frontend consiste en reducir el tiempo que necesita el navegador para descargar, procesar y renderizar una aplicación, y mantener una experiencia fluida mientras el usuario interactúa con ella.
@@ -200,10 +219,6 @@ Por ejemplo:
 
 El navegador puede retrasar la descarga de la imagen hasta que sea necesario mostrarla.
 
----
-
-### Lazy Loading de JavaScript
-
 En React:
 
 ```tsx
@@ -229,37 +244,10 @@ En Angular:
 
 Son conceptos relacionados pero no exactamente iguales.
 
-```text
-Code Splitting
-      ↓
-Divide el código
-      ↓
-Genera múltiples chunks
-
-
-Lazy Loading
-      ↓
-Decide cuándo cargar esos chunks
-```
-
-Por ejemplo:
-
-```text
-Build time
-    ↓
-Code Splitting
-    ↓
-profile.chunk.js
-
-
-Runtime
-    ↓
-Usuario entra a /profile
-    ↓
-Lazy Loading
-    ↓
-Descarga profile.chunk.js
-```
+| Code Splitting | Lazy Loading |
+|----------------|--------------|
+| Divide el código en múltiples chunks | Decide cuándo cargar esos chunks |
+| Build time | Runtime (Se descarga el chunk) |
 
 ---
 
@@ -267,29 +255,7 @@ Descarga profile.chunk.js
 
 El **Critical Rendering Path** es el conjunto de pasos que realiza el navegador para transformar los recursos de una página en píxeles visibles.
 
-Simplificando:
-
-```text
-HTML
- ↓
-DOM
-
-CSS
- ↓
-CSSOM
-
-DOM + CSSOM
- ↓
-Render Tree
- ↓
-Layout
- ↓
-Paint
- ↓
-Compositing
- ↓
-Pixels
-```
+HTML → DOM → CSSOM → Render Tree → Layout → Paint → Compositing → Pixels
 
 ### 1. HTML → DOM
 
@@ -330,11 +296,11 @@ Finalmente, el navegador combina las diferentes capas para producir la imagen fi
 
 ## ⚠️ Render Blocking
 
-Algunos recursos pueden retrasar el renderizado inicial.
+Algunos recursos pueden retrasar el renderizado inicial o algun paso del Critical Rendering Path.
 
 ### CSS
 
-Las hojas de estilo son importantes para construir correctamente el render inicial.
+Las hojas de estilo son importantes para construir correctamente el render inicial. 
 
 ```html
 <link
@@ -342,6 +308,11 @@ Las hojas de estilo son importantes para construir correctamente el render inici
   href="styles.css"
 />
 ```
+
+- Si el CSS es grande, puede retrasar la construcción del Render Tree y el Layout.
+- Si el CSS es bloqueante, el navegador no puede pintar nada hasta que se descargue y parse correctamente.
+- Es importante optimizar el CSS y cargarlo de manera eficiente.
+
 
 ### JavaScript
 
@@ -369,6 +340,9 @@ o:
 ></script>
 ```
 
+- Javascript es bloqueante porque puede modificar el DOM y CSSOM, por lo que el navegador no puede continuar parseando hasta que se descargue y ejecute.
+- Ademas, Javascript es single-threaded, por lo que si el script es pesado, puede bloquear la UI y hacer que la aplicación se sienta lenta.
+
 ### `defer`
 
 El script se descarga mientras el HTML continúa parseándose y se ejecuta después de que el documento haya sido parseado.
@@ -385,21 +359,16 @@ Es útil principalmente para scripts independientes, como analytics.
 
 Los **Core Web Vitals** son métricas utilizadas para evaluar aspectos importantes de la experiencia de usuario.
 
-Los principales son:
-
 ### LCP — Largest Contentful Paint
 
 Mide cuánto tarda en renderizarse el elemento de contenido principal.
 
 ```text
-Good
-< 2.5s
+Good < 2.5s
 
-Needs Improvement
-2.5s – 4s
+Needs Improvement 2.5s – 4s
 
-Poor
-> 4s
+Poor > 4s
 ```
 
 Para mejorar LCP podemos:
@@ -417,29 +386,9 @@ Para mejorar LCP podemos:
 
 Mide la capacidad de respuesta de la aplicación frente a las interacciones del usuario.
 
-Por ejemplo:
+Click → JavaScript → Render → Updated UI
 
-```text
-Click
-  ↓
-JavaScript
-  ↓
-Render
-  ↓
-Updated UI
-```
-
-Un JavaScript excesivamente pesado puede provocar:
-
-```text
-Click
-  ↓
-████████████████████
-Long Task
-████████████████████
-  ↓
-UI responde tarde
-```
+Un JavaScript excesivamente pesado puede provocar que la UI tarde en responder a las interacciones del usuario.
 
 Para mejorarlo:
 
@@ -503,30 +452,13 @@ Las imágenes suelen representar una parte importante del peso total de una pág
 
 ### Utilizar formatos modernos
 
-Preferir cuando sea apropiado:
-
-```text
-WebP
-AVIF
-```
-
-sobre formatos más pesados.
+Preferir cuando sea apropiado WebP o AVIF sobre formatos más pesados como JPEG o PNG.
 
 ---
 
 ### Responsive Images
 
-No tiene sentido descargar una imagen de:
-
-```text
-3000 × 2000
-```
-
-si el usuario la visualiza en:
-
-```text
-400 × 300
-```
+No tiene sentido descargar una imagen de 3000x2000 si el usuario la va a visualizar en 400x300.
 
 Podemos utilizar:
 
@@ -568,67 +500,12 @@ Una imagen principal del hero puede ser crítica para LCP y debería cargarse pr
 
 ---
 
-# 📦 JavaScript Performance
-
-Una de las fuentes más comunes de problemas de rendimiento en aplicaciones modernas es enviar demasiado JavaScript al navegador.
-
-Debemos preguntarnos:
-
-```text
-¿Cuánto JavaScript envío?
-        ↓
-¿Cuánto necesita realmente el usuario?
-        ↓
-¿Cuánto tiene que parsear?
-        ↓
-¿Cuánto tiene que ejecutar?
-```
-
-Podemos reducirlo mediante:
-
-- Code Splitting.
-- Tree Shaking.
-- Lazy Loading.
-- Eliminación de dependencias innecesarias.
-- Importaciones más específicas.
-- Evitar librerías excesivamente grandes.
-- Compresión.
-- Caching.
-
-Por ejemplo, evitar importar una librería completa cuando solo necesitamos una función:
-
-```ts
-// ❌
-import _ from 'lodash';
-
-// ✅
-import debounce from 'lodash/debounce';
-```
-
----
-
 # 🌐 Caching y CDN
 
 El navegador puede almacenar recursos para evitar descargarlos nuevamente.
 
-```text
-First visit
-
-Browser
-   ↓
-Server
-   ↓
-app.js
-
-
-Next visit
-
-Browser
-   ↓
-Cache
-   ↓
-app.js
-```
+Primera visita: Browser -> Server → app.js
+Segunda visita: Browser -> Cache → app.js
 
 Una estrategia habitual consiste en utilizar filenames con hashes:
 
@@ -639,7 +516,7 @@ main.91bc21.js
 
 Cuando cambia el contenido, cambia el hash.
 
-Esto permite utilizar políticas de cache agresivas:
+Esto permite utilizar políticas de cache agresivas, por ejemplo: 
 
 ```text
 main.a82f31.js
@@ -690,34 +567,13 @@ Problemas habituales:
 
 ---
 
-## Large Lists
+## Virtualization / Windowing
 
-Renderizar miles de elementos simultáneamente puede ser costoso.
+Renderizar miles de elementos simultáneamente puede ser costoso. 10.000 elementos → 10.000 nodos DOM
 
-```text
-❌
+Una alternativa es utilizar **Virtualization** o **Windowing**, que consiste en renderizar solo los elementos visibles y un pequeño buffer alrededor.
 
-10.000 items
-      ↓
-10.000 DOM nodes
-```
-
-Una alternativa es utilizar:
-
-### Virtualization
-
-```text
-10.000 items
-
-       ↓
-
-Solo renderizar
-los elementos visibles
-
-       ↓
-
-~20-50 DOM nodes
-```
+De 10.000 elementos, podemos reducirlo a ~20-50 nodos DOM visibles en pantalla.
 
 Esto es especialmente útil para:
 
@@ -729,31 +585,19 @@ Esto es especialmente útil para:
 
 ---
 
-# 🔍 Cómo medir Performance
+# Medicion de Performance
 
-No deberíamos optimizar basándonos únicamente en intuición.
-
-Primero:
-
-```text
-Measure
-   ↓
-Identify bottleneck
-   ↓
-Optimize
-   ↓
-Measure again
-```
+Medir -> Identificar cuello de botella -> Optimizar -> Medir nuevamente
 
 Herramientas útiles:
 
 ### Chrome DevTools
 
-- Performance.
-- Network.
-- Lighthouse.
-- Memory.
-- Coverage.
+- **Performance**: Permite grabar la actividad de la página y analizar el tiempo que tarda en renderizar, ejecutar scripts, etc.
+- **Network**: Permite analizar el tiempo de descarga de recursos, tamaño de los mismos, etc.
+- **Lighthouse**: Permite analizar metricas como LCP, INP, CLS, y otras metricas de performance, accesibilidad, SEO y mejores prácticas.
+- **Memory**: Permite analizar el uso de memoria de la aplicación y detectar memory leaks.
+- **Coverage**: Permite analizar qué código se está utilizando y qué código no se está utilizando, para poder eliminarlo y reducir el tamaño del bundle.
 
 ### Bundle Analyzers
 
@@ -762,15 +606,6 @@ webpack-bundle-analyzer
 ```
 
 Permite visualizar qué dependencias están ocupando más espacio dentro del bundle.
-
-### Lighthouse
-
-Permite analizar:
-
-- Performance.
-- Accessibility.
-- Best Practices.
-- SEO.
 
 ---
 
@@ -796,21 +631,7 @@ Performance
 Bundle Analyzer
 ```
 
-Intentaría determinar si el problema está relacionado con:
-
-```text
-Network
-   ↓
-Server
-   ↓
-Assets
-   ↓
-JavaScript
-   ↓
-Rendering
-   ↓
-Runtime
-```
+Intentaría determinar si el problema está relacionado con Network -> Server -> Assets -> JavaScript -> Rendering -> Runtime
 
 ---
 
@@ -884,13 +705,7 @@ Buscaría:
 
 ### 6. Revisar Core Web Vitals
 
-Analizaría:
-
-```text
-LCP
-INP
-CLS
-```
+Analizaría metricas como LCP, INP y CLS para entender cómo está experimentando realmente el usuario la aplicación.
 
 para entender cómo está experimentando realmente el usuario la aplicación.
 
@@ -911,43 +726,6 @@ Comprobaría:
 
 ### 8. Medir nuevamente
 
-Finalmente:
-
-```text
-Baseline
-   ↓
-Optimization
-   ↓
-Measure
-   ↓
-Compare
-```
+Finalmente, después de implementar las optimizaciones, mediría nuevamente para verificar si el rendimiento ha mejorado.
 
 La optimización debe estar basada en **datos y métricas**, no en aplicar técnicas de performance indiscriminadamente.
-
----
-
-# 🧠 Resumen
-
-```text
-                    FRONTEND PERFORMANCE
-                           │
-          ┌────────────────┼────────────────┐
-          ↓                ↓                ↓
-       Loading          Rendering         Runtime
-          │                │                │
-    Code Splitting    Critical Path     Long Tasks
-    Lazy Loading      LCP              Re-renders
-    Images            CLS              Memory
-    Caching           CSS              Virtualization
-          │                │                │
-          └────────────────┼────────────────┘
-                           ↓
-                     Core Web Vitals
-                           ↓
-                        Measure
-                           ↓
-                       Optimize
-                           ↓
-                        Measure
-```

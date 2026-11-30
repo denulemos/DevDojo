@@ -3,42 +3,28 @@ sidebar_position: 3
 ---
 # 🩵 React
 
-## Librería vs Framework
+## `eject`
 
-Imagina que estás cocinando:
+Cuando creás una app con `create-react-app`, toda la configuración complicada (Webpack, Babel, etc.) está "escondida" para que no tengas que preocuparte. 
 
-- **Librería:** Es como tener un libro de recetas. Tú eliges qué receta usar y cuándo. Tienes el control y decides cómo organizar tu cocina.  
-  Ejemplo: **React**, **Redux**, **Lodash**.
-
-- **Framework:** Es como tener un chef jefe en tu cocina que te dice exactamente qué hacer, en qué orden y cómo organizar todo. El framework manda, tú sigues las reglas.  
-  Ejemplo: **Angular**, **Vue**, **Django**.
-
-| Característica         | Librería                | Framework                |
-|----------------------- |------------------------|--------------------------|
-| ¿Quién tiene el control? | El programador         | El framework             |
-| ¿Flexibilidad?         | Mucha                   | Menos, hay que seguir reglas |
-| ¿Estructura fija?      | No, cada proyecto puede ser distinto | Sí, todos los proyectos se parecen |
-| Ejemplos               | React, Redux, Lodash    | Angular, Vue, Django     |
-
-Por eso, dos proyectos hechos con React pueden ser muy diferentes entre sí, pero dos proyectos hechos con Angular suelen tener la misma estructura.
-
----
-
-## `eject` en React
-
-Cuando creás una app con `create-react-app`, toda la configuración complicada (Webpack, Babel, etc.) está "escondida" para que no tengas que preocuparte. Pero si algún día necesitás cambiar algo avanzado (por ejemplo, agregar un plugin raro), podés usar el comando:
+Si algún día necesitás cambiar algo avanzado (por ejemplo, agregar un plugin raro), podés usar el comando:
 
 ```bash
 npm run eject
 ```
 
-Esto "destapa" toda la configuración y la pone en tu proyecto para que la puedas modificar. **OJO:** No se puede volver atrás fácilmente. Usalo solo si realmente necesitás cambiar la configuración interna de React.
+Esto "destapa" toda la configuración y la pone en tu proyecto para que la puedas modificar. 
+
+**OJO:** No se puede volver atrás fácilmente. Usalo solo si realmente necesitás cambiar la configuración interna de React.
 
 ---
 
 ## Claves (keys) en las listas
 
-Las **claves (keys)** en React son atributos especiales que se utilizan para identificar de manera única los elementos en una lista. Son importantes porque ayudan a React a identificar qué elementos han cambiado, se han agregado o se han eliminado, lo que mejora el rendimiento y la eficiencia del proceso de reconciliación.
+Las **claves (keys)** en React son atributos especiales que se utilizan para identificar de manera única los elementos en una lista. 
+
+Son importantes porque ayudan a React a identificar qué elementos han cambiado, se han agregado o se han eliminado, lo que mejora el rendimiento y la eficiencia del proceso de reconciliación (Reconciliation Algorithm) del Virtual DOM.
+
 Las claves deben ser únicas entre los elementos hermanos, pero no necesitan ser únicas en toda la aplicación. Generalmente, se recomienda usar un identificador único de los datos (como un ID) como clave.
 
 Sin claves, React tendria que reconstruir toda la lista desde cero ante cada cambio, lo que puede ser ineficiente y causar problemas de rendimiento.
@@ -55,7 +41,9 @@ function ItemList({ items }) {
 }
 ```
 
-No se recomienda usar el index del elemento en un array como identificador, ya que esto puede causar problemas al reordenar la lista y especialmente si se contempla el eliminar elementos.
+#### Porque no puedo usar el index como id? 
+
+Puede causar problemas al reordenar la lista y especialmente si se contempla el eliminar elementos.
 
 ---
 
@@ -80,7 +68,9 @@ Más arriba la jerarquía, más refrescos habrá. Un componente hijo, idealmente
 
 ## React Fiber
 
-La arquitectura de React hizo que fuera muy facil trabajar no solo en web si no tambien en mobile (React Native) y en hasta aplicaciones de Realidad Virtual. Asi los dev de React decidieron separar su algoritmo de reconciliacion (el que compara los cambios entre DOM y VDOM) y el lienzo donde esos cambios se muestran (Web, Mobile, etc..)
+La arquitectura de React hizo que fuera muy facil trabajar no solo en web si no tambien en mobile (React Native) y en hasta aplicaciones de Realidad Virtual. 
+
+Asi los dev de React decidieron separar su algoritmo de reconciliacion (el que compara los cambios entre DOM y VDOM) y el lienzo donde esos cambios se muestran (Web, Mobile, etc..)
 
 Fiber fue diseñado para mejorar el rendimiento, particularmente en aplicaciones que requieren animaciones, interacciones complejas y actualizaciones de gran volumen.
 
@@ -89,13 +79,11 @@ React Fiber organiza la renderización en dos fases principales:
 - **Fase de Render (Reconciliación)**: Se construye o actualiza un árbol de componentes de manera asíncrona. React decide qué cambios deben aplicarse al DOM basándose en las prioridades.
 - **Fase de Commit**: Es sincrónica y rápida. Los cambios calculados en la fase de render se aplican al DOM real.
 
-React Fiber no cambia cómo los desarrolladores escriben código React, pero mejora significativamente el rendimiento y la flexibilidad de las aplicaciones React modernas. Es la base que permite que React maneje de manera eficiente aplicaciones cada vez más interactivas y complejas.
-
-
+React Fiber no cambia cómo los desarrolladores escriben código React, pero mejora significativamente el rendimiento y la flexibilidad de las aplicaciones React modernas. 
 
 ---
 
-## Modo estricto de React (`React.StrictMode`)
+## `React.StrictMode`
 
 React.StrictMode es una herramienta de desarrollo que React proporciona para identificar posibles problemas en una aplicación. Es un componente que no afecta el comportamiento de la aplicación en producción, pero ayuda a detectar errores y advertencias en el desarrollo.
 
@@ -134,9 +122,9 @@ export default App;
 
 ## Fragment `<>`
 
-Un **Fragment** en React es un componente especial que permite agrupar varios elementos sin añadir nodos adicionales al DOM. Es útil cuando necesitas devolver múltiples elementos desde un componente sin envolverlos en un elemento contenedor como un `<div>`.
+Un **Fragment** en React es un componente especial que permite agrupar varios elementos sin añadir nodos adicionales al DOM. 
 
-¿Por qué usar Fragment?
+Es útil cuando necesitas devolver múltiples elementos desde un componente sin envolverlos en un elemento contenedor como un `<div>`.
 
 1. **Evitar nodos innecesarios en el DOM**: Usar un `<div>` u otro contenedor puede generar nodos adicionales que no son necesarios, lo que puede afectar el rendimiento o el estilo de la aplicación.
 2. **Mejorar la semántica del HTML**: Al no añadir contenedores innecesarios, el HTML resultante es más limpio y semántico.
@@ -176,15 +164,12 @@ export default MyList;
 
 ---
 
-## Ref
+## Ref (`useRef`)
 
 Las **Ref** en React sirven para acceder directamente a un elemento del DOM (por ejemplo, un `<div>`, un `<input>`, etc.) desde tu código JavaScript, sin tener que pasar por el sistema de props o estado de React.
 
-**¿Para qué se usan?**
 - Cuando necesitas modificar algo del DOM directamente (por ejemplo, enfocar un input, reproducir un video, medir el tamaño de un elemento, etc.).
 - Cuando NO querés que el componente se vuelva a renderizar solo por ese cambio.
-
-**Ejemplo fácil con componente funcional:**
 
 ```jsx
 import React, { useRef } from 'react';
@@ -205,7 +190,6 @@ function MiComponente() {
 }
 ```
 
-**¿Qué pasa acá?**
 - `useRef()` crea una referencia.
 - Se la damos al `<input ref={inputRef} />`.
 - Cuando apretás el botón, el input se enfoca automáticamente.
@@ -216,10 +200,6 @@ Las Ref son como un "puente" para manipular directamente elementos del DOM desde
 
 ## Class Components vs Functional Components
 
-Antes se utilizaban los componentes de clase para componentes complejos, y los componentes de funcion para componentes con poca logica en si mismos, hoy en dia se puede decir que los componentes de funcion reemplazaron completamente a los componentes de clase.
-
-Los componentes de funcion son mas faciles de leer, escribir y testear, y son mas faciles de optimizar. Los componentes de clase son mas dificiles de leer, escribir y testear, y son mas dificiles de optimizar.
-
 | Componentes de Clase | Componentes de Funcion |
 | --- | --- |
 | Manejaba los props con `this.props` | Maneja los props como argumentos de la funcion |
@@ -227,25 +207,6 @@ Los componentes de funcion son mas faciles de leer, escribir y testear, y son ma
 | Manejaba los eventos con funciones como `this.handleClick` | Maneja los eventos con funciones como `handleClick` |
 | Manejaba el estado con `this.state` | Maneja el estado con `useState` |
 | Manejaba el contexto con `this.context` | Maneja el contexto con `useContext` |
-
-## **Arquitectura**
-
-La Arquitectura en React refiere a como vamos a estructurar una aplicacion React para asegurar que sea **Escalable**, **Mantenible**, **Reutilizable** y **Facil de entender**. Esto es importante para poder trabajar en equipo, para poder escalar la aplicacion a medida que crece, y para poder mantenerla a lo largo del tiempo, especialmente si hablamos de una libreria y no de un framework estructurado.
-
-Una buena arquitectura define:
-
-- La estructura de los componentes
-- State Management
-- Data Flow
-- Estructura de directorios
-- Patrones de integracion de APIs
-- Optimizaciones de Performance
-
-### Core Layers
-
-*En desarrollo...*
-
----
 
 ## **LifeCycle y Hooks**
 
@@ -255,15 +216,19 @@ Los **ciclos de vida** de los componentes en React son una serie de métodos esp
 - **Actualización (Updating):** El componente se vuelve a renderizar debido a cambios en props o estado.
 - **Desmontaje (Unmounting):** El componente se elimina del DOM.
 
-React proporciona métodos como `componentDidMount`, `componentDidUpdate` y `componentWillUnmount` para manejar estas etapas. Algunos métodos antiguos están deprecados y requieren el prefijo `UNSAFE_` para ser usados, ya que pueden causar problemas en futuras versiones de React.
+React proporciona métodos como `componentDidMount`, `componentDidUpdate` y `componentWillUnmount` para manejar estas etapas. 
 
-Hoy en día, en componentes funcionales, estos ciclos de vida se gestionan principalmente con el hook `useEffect`.
+Algunos métodos antiguos están deprecados y requieren el prefijo `UNSAFE_` para ser usados, ya que pueden causar problemas en futuras versiones de React.
+
+Hoy en día, en componentes funcionales, estos ciclos de vida se gestionan principalmente con el hook `useEffect`
 
 ### Custom hooks
 
-Los **custom hooks** son funciones en React que permiten encapsular y reutilizar lógica relacionada con los hooks nativos de React, como `useState`, `useEffect`, `useContext`, entre otros. Sirven para extraer lógica repetitiva o compleja de los componentes, haciéndolos más limpios y fáciles de mantener.
+Los **custom hooks** son funciones en React que permiten encapsular y reutilizar lógica relacionada con los hooks nativos de React, como `useState`, `useEffect`, `useContext`, entre otros. 
 
-Su nombre debe comenzar con "use" y debe ser llamado dentro de un componente funcional o de otro hook.
+Sirven para extraer lógica repetitiva o compleja de los componentes, haciéndolos más limpios y fáciles de mantener.
+
+Su nombre debe comenzar con `use` y debe ser llamado dentro de un componente funcional o de otro hook.
 
 Ejemplo básico: Hook para manejar el estado de un formulario
 
@@ -329,7 +294,6 @@ function MyForm() {
 ---
 
 ### `componentWillReceiveProps()`
-
 
 Se ejecuta cuando hay alguna actualizacion de alguna prop
 
@@ -452,9 +416,11 @@ Se pueden realizar diversas cosas dentro del useEffect, como llamadas a las APIs
 
 ---
 
-### Puede el useEffect ser asincrono?
+### Puede el useEffect ser `async`?
 
-El useEffect **no** deberia ser asincrono en si mismo, ya que no se puede retornar una promesa. Pero si se puede llamar a una funcion asincrona dentro del useEffect
+El useEffect **no** deberia ser asincrono en si mismo, ya que no se puede retornar una promesa. 
+
+Pero si se puede llamar a una funcion asincrona dentro del useEffect
 
 ```jsx
 useEffect(() => {
@@ -478,8 +444,9 @@ En el caso de que el useEffect en si mismo sea asincrono, el codigo funcionara, 
 
 ### `useState()`
 
+Hooks permiten usar los state dentro de los componentes funcionales. 
 
-Hooks permiten usar los state dentro de los componentes funcionales. El más común es el useState que necesita ser importado de la siguiente manera para ser usado
+El más común es el `useState` que necesita ser importado de la siguiente manera para ser usado
 
 `import React, {useState} from 'react';`
 
@@ -1972,44 +1939,19 @@ Esto reduce el impacto de las actualizaciones al limitar el alcance de las re-re
 
 **Evitar el uso excesivo de contextos:** Divide los contextos en unidades más pequeñas para evitar re-renderizaciones globales innecesarias.
 
-**Usar herramientas de análisis de rendimiento:** React DevTools y el Profiler pueden ayudarte a identificar qué componentes se están renderizando innecesariamente.
-
-#### **Ejemplo práctico:**
-
-```jsx
-const Parent = () => {
-  const [count, setCount] = useState(0);
-  const handleClick = useCallback(() => setCount((prev) => prev + 1), []);
-
-  return (
-   <div>
-    <button onClick={handleClick}>Incrementar</button>
-    <Child count={count} />
-   </div>
-  );
-};
-
-const Child = React.memo(({ count }) => {
-  console.log('Renderizando Child');
-  return <div>Count: {count}</div>;
-});
-```
-
-En este ejemplo, `React.memo` y `useCallback` evitan que el componente `Child` se vuelva a renderizar innecesariamente.
-
 ---
 
-### Herramientas monitoreo performance en React
+### Medicion de Performance
 
-- Con **React DevTools** se puede utilizar el Profiler que nos ayuda a identificar problemas de rendimiento en la aplicación. Permite ver qué componentes se están renderizando y cuánto tiempo tardan en hacerlo, y que props se ven modificadas.
-- Se puede usar **Lighthouse** para auditar el rendimiento de la aplicación, incluyendo el tiempo de carga y el tamaño del bundle. Esta herramienta se encuentra en las DevTools de Chrome.
-- **Web Vitals** es una biblioteca que mide métricas clave de rendimiento, como el tiempo de carga y la interactividad. Proporciona información sobre la experiencia del usuario en la aplicación.
-- **React Profiler API** permite medir el rendimiento de los componentes y registrar información sobre las re-renderizaciones. Se puede integrar en la aplicación para obtener métricas personalizadas mediante el uso de `Profiler`.
-- **Redux DevTools** si se está utilizando Redux, permite ver las acciones y el estado de la aplicación, lo que puede ayudar a identificar problemas de rendimiento relacionados con el manejo del estado global.
-- **Herramientas de análisis de bundle** como `webpack-bundle-analyzer` o `source-map-explorer` ayudan a identificar el tamaño del bundle y las dependencias que están afectando el rendimiento de la aplicación.
-- **Herramientas de monitoreo de rendimiento** como `Sentry`, `New Relic` o `Datadog` permiten rastrear el rendimiento de la aplicación en producción y detectar problemas en tiempo real.
-- Usar `why-did-you-render` para detectar re-renderizaciones innecesarias en componentes funcionales. Esta herramienta ayuda a identificar cuándo un componente se vuelve a renderizar sin necesidad.
-- **Herramientas de análisis de código estático** como `ESLint` y `Prettier` pueden ayudar a identificar patrones de código que podrían afectar el rendimiento, como el uso excesivo de funciones inline o la falta de claves únicas en listas.
-- **Herramientas de monitoreo de errores** como `Sentry` o `Rollbar` pueden ayudar a identificar errores y problemas de rendimiento en la aplicación en producción, lo que permite realizar ajustes y mejoras.
-- **Herramientas de análisis de red** en las DevTools del navegador permiten ver el tiempo de carga de los recursos y las solicitudes de red, lo que puede ayudar a identificar cuellos de botella en la carga de la aplicación.
+- **React DevTools**: se puede utilizar el Profiler que nos ayuda a identificar problemas de rendimiento en la aplicación. Permite ver qué componentes se están renderizando y cuánto tiempo tardan en hacerlo, y que props se ven modificadas.
+- **Lighthouse**: auditar el rendimiento de la aplicación, incluyendo el tiempo de carga y el tamaño del bundle.
+- **Web Vitals**: es una biblioteca que mide métricas clave de rendimiento, como el tiempo de carga y la interactividad. Proporciona información sobre la experiencia del usuario en la aplicación.
+- **React Profiler API**: permite medir el rendimiento de los componentes y registrar información sobre las re-renderizaciones. Se puede integrar en la aplicación para obtener métricas personalizadas mediante el uso de `Profiler`.
+- **Redux DevTools**: si se está utilizando Redux, permite ver las acciones y el estado de la aplicación, lo que puede ayudar a identificar problemas de rendimiento relacionados con el manejo del estado global.
+- **Herramientas de análisis de bundle**: `webpack-bundle-analyzer` o `source-map-explorer` ayudan a identificar el tamaño del bundle y las dependencias que están afectando el rendimiento de la aplicación.
+- **Herramientas de monitoreo de rendimiento**: `Sentry`, `New Relic` o `Datadog` permiten rastrear el rendimiento de la aplicación en producción y detectar problemas en tiempo real.
+- `why-did-you-render` para detectar re-renderizaciones innecesarias en componentes funcionales. Esta herramienta ayuda a identificar cuándo un componente se vuelve a renderizar sin necesidad.
+- **Herramientas de análisis de código estático**: `ESLint` y `Prettier` pueden ayudar a identificar patrones de código que podrían afectar el rendimiento, como el uso excesivo de funciones inline o la falta de claves únicas en listas.
+- **Herramientas de monitoreo de errores**: `Sentry` o `Rollbar` pueden ayudar a identificar errores y problemas de rendimiento en la aplicación en producción, lo que permite realizar ajustes y mejoras.
+- **Herramientas de análisis de red**: en DevTools se permite ver el tiempo de carga de los recursos y las solicitudes de red, lo que puede ayudar a identificar cuellos de botella en la carga de la aplicación.
 
