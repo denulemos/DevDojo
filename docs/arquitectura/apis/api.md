@@ -370,9 +370,15 @@ Es un control temporal sobre los request rates cuando la carga del servidor es d
 
 Por ejemplo, si hay un Black Friday en Amazon y se espera un alto flujo de gente, se hace un throttle para evitar que el servidor se caiga.
 
+**Ejemplo:** una API de compras suele procesar hasta 100 solicitudes por segundo. Durante un pico de tráfico, reduce temporalmente la velocidad a 20 solicitudes por segundo y pone las demás en una cola para procesarlas cuando haya capacidad. Así evita sobrecargar el servidor.
+
 ### API Latency
 
-Es el tiempo que tarda una request en ser respondida correctamente. Mientras más latencia, peor experiencia de usuario. Para disminuirla tenemos las siguientes opciones:
+Es el tiempo que tarda una request en ser respondida correctamente. 
+
+Mientras más latencia, peor experiencia de usuario. 
+
+Para disminuirla tenemos las siguientes opciones:
 
 - Caching
 - Indexing de la base de datos
