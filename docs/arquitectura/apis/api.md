@@ -8,7 +8,7 @@ Por ejemplo, si se tiene una aplicación que informa sobre el clima, esta inform
 
 Hay tipos de APIs **públicas, privadas y partners (APIs de pago por uso)**.
 
-## Qué es la Internet?
+## Internet
 
 Es una red global de computadoras y dispositivos interconectados para el intercambio de información. Es una infraestructura a nivel global que facilita el acceso a recursos.
 
@@ -42,8 +42,6 @@ HTTP es solo un protocolo para transferir datos
 - No define como se almacenan los datos en el servidor
 
 Aca entra el concepto de las [APIs](./api.md), que es un intermediario que le permite a los clientes comunicarse con los servidores sin preocuparse por los detalles a bajo nivel. 
-
-### Seguridad
 
 HTTP en si mismo tiene un problema de seguridad: envia los datos en texto plano.
 
