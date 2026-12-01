@@ -133,6 +133,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: { type: 'doc', id: 'frontend/frontend' },
       items: [
+        'frontend/performance/performance',
         {
           type: 'category',
           label: '❤️ Angular',
@@ -246,18 +247,7 @@ const sidebars: SidebarsConfig = {
       link: { type: 'doc', id: 'ia/ia' },
       collapsed: true,
       items: [
-        { type: 'link', label: 'Tokens', href: '/docs/ia#tokens' },
-        { type: 'link', label: 'Temperatura', href: '/docs/ia#temperatura' },
-        { type: 'link', label: 'IA Generativa', href: '/docs/ia#ia-generativa' },
-        { type: 'link', label: 'Alucinaciones', href: '/docs/ia#alucinaciones' },
-        { type: 'link', label: 'Sesgo o Bias', href: '/docs/ia#sesgo-o-bias' },
-        { type: 'link', label: 'Exceso de complacencia', href: '/docs/ia#exceso-de-complacencia' },
-        { type: 'link', label: 'Coding Assistant', href: '/docs/ia#coding-assistant' },
-        { type: 'link', label: 'Tool Use', href: '/docs/ia#tool-use' },
-        { type: 'link', label: 'RAG', href: '/docs/ia#rag-retrieval-augmented-generation' },
-        { type: 'link', label: 'AI Fluency', href: '/docs/ia#ai-fluency' },
         'ia/prompts',
-        { type: 'link', label: 'Claude', href: '/docs/ia#claude' },
       ],
     },
     {
