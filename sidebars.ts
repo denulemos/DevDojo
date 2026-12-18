@@ -168,7 +168,7 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'link',
-          label: 'Asincronía y Runtime',
+          label: 'Event Loop',
           href: '#asincronia-y-runtime',
         },
         {
@@ -178,13 +178,13 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'link',
-          label: 'Preguntas Frecuentes',
-          href: '#preguntas-frecuentes',
+          label: 'Promises, Async await y Callbacks',
+          href: '#async-operations',
         },
         {
           type: 'link',
-          label: 'Async Operations',
-          href: '#async-operations',
+          label: 'Preguntas Frecuentes',
+          href: '#preguntas-frecuentes',
         },
       ],
     },

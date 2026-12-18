@@ -507,26 +507,6 @@ console.log(myNamespace.myVariable); // Hello, World!
 
 ---
 
-### `setTimeout()` vs `setInterval()`
-
-
-- `SetTimeout` nos permite ejecutar una funcion una vez despues del intervalo de tiempo
-
-```jsx
-*setTimeout(sayHi, 1000, "Hola", "John");*
-```
-
-- `SetInterval` nos permite ejecutar una funcion repetidamente. Esperando el intervalo, ejecutando y asi sucesivamente.
-
-```jsx
-let timerId = setInterval(() => alert('tick'), 2000);
-
-// despuÃ©s de 5 segundos parar
-setTimeout(() => { clearInterval(timerId); alert('stop'); }, 5000);
-```
-
----
-
 ### `let`, `var` y `const`
 
 La diferencia es el alcance de cada uno.
@@ -911,9 +891,7 @@ A las funciones declarativas se les aplica hoisting, a la otra no, hoisting se a
 
 ---
 
-## **Asincronia y Runtime** {#asincronia-y-runtime}
-
-### Event Loop
+## **Event Loop** {#asincronia-y-runtime}
 
 El Event Loop es un bucle que se encarga de manejar los eventos y las operaciones asincronas en Javascript.
 
@@ -986,6 +964,24 @@ console.log('Fin');
 ```
 
 En este ejemplo, la funcion dentro de `setTimeout` se ejecutara despues de 2 segundos, mientras que el resto del codigo continuara ejecutandose sin esperar.
+
+### `setTimeout()` vs `setInterval()`
+
+
+- `SetTimeout` nos permite ejecutar una funcion una vez despues del intervalo de tiempo
+
+```jsx
+*setTimeout(sayHi, 1000, "Hola", "John");*
+```
+
+- `SetInterval` nos permite ejecutar una funcion repetidamente. Esperando el intervalo, ejecutando y asi sucesivamente.
+
+```jsx
+let timerId = setInterval(() => alert('tick'), 2000);
+
+// despuÃ©s de 5 segundos parar
+setTimeout(() => { clearInterval(timerId); alert('stop'); }, 5000);
+```
 
 ---
 
@@ -1353,6 +1349,46 @@ console.log(referencia); // { a: 1, b: 2 }
 console.log(clone); // { a: 1, b: 2, foo: 'foo' }
 ```
 
+---
+
+## **Async Operations** {#async-operations}
+
+### Promises, Callbacks y Async-await
+
+- **Callbacks:** Es una funcion que se pasa como argumento a otra funcion y se invoca dentro de la funcion externa para completar alguna accion. Se usa para manejar operaciones asincronicas.
+- **Promises:** Son una buena forma de manejar operaciones asincronicas. Puede tener 3 estados, `Pending`, `Fulfilled` y `Rejected`. Son utiles cuando hay que manejar mas de una operacion asincronica una despues de la otra, para eso se puede usar **Promise Chaining** usando then() y catch() para el manejo de cada una.
+- **Async Await:** Es una forma de escribir promises de manera mas limpia. Se usa para escribir codigo asincronico de manera sincronica. Se usa con la palabra `async` antes de la funcion y `await` antes de la promesa.
+
+Sus ventajas son:
+
+- **Callbacks:** Son simples y faciles de entender.
+- **Promises:** Son mas faciles de leer y entender que los callbacks.
+- **Async Await:** Es la forma mas limpia de escribir codigo asincronico.
+
+Y sus desventajas son:
+
+- **Callbacks:** Puede llevar a un Callback Hell.
+- **Promises:** Puede ser complicado de entender.
+- **Async Await:** No maneja errores de manera eficiente.
+
+El mas usado es **Promises** por su facilidad de lectura y manejo de errores.
+
+### Promises
+
+Las promises son una buena forma de manejar operaciones asincronicas. Puede tener 3 estados, `Pending`, `Fulfilled` y `Rejected`. Son utiles cuando hay que manejar mas de una operacion asincronica una despues de la otra, para eso se puede usar **Promise Chaining** usando then() y catch() para el manejo de cada una.
+
+Se pueden implementar por ejemplo, en un Lazy loading.
+
+```jsx
+const myPromise = new Promise((resolve, reject) => {
+  if (Math.random() * 100 < 90) {
+    resolve('Hello, Promises!');
+  }
+  reject(new Error('In 10% of the cases, I fail. Miserably.'));
+});
+```
+
+---
 
 ### Manejo de errores en Promises
 
@@ -1370,40 +1406,6 @@ myPromise.then((resolvedValue) => {
   console.log(resolvedValue);
 }).catch((error) => {
   console.log(error);
-});
-```
-
-### Manejo de errores en `async-await`
-
-Para manejar errores en funciones con async/await de forma eficiente, se puede usar un bloque `try/catch` para manejar errores de manera sincrona.
-
-```jsx
-async function myAsyncFunction() {
-  try {
-    const value = await promise;
-    console.log(value);
-  } catch (error) {
-    console.error(error);
-  }
-}
-```
-
----
-
-## **Async Operations** {#async-operations}
-
-### Promises
-
-Las promises son una buena forma de manejar operaciones asincronicas. Puede tener 3 estados, `Pending`, `Fulfilled` y `Rejected`. Son utiles cuando hay que manejar mas de una operacion asincronica una despues de la otra, para eso se puede usar **Promise Chaining** usando then() y catch() para el manejo de cada una.
-
-Se pueden implementar por ejemplo, en un Lazy loading.
-
-```jsx
-const myPromise = new Promise((resolve, reject) => {
-  if (Math.random() * 100 < 90) {
-    resolve('Hello, Promises!');
-  }
-  reject(new Error('In 10% of the cases, I fail. Miserably.'));
 });
 ```
 
@@ -1504,6 +1506,21 @@ async function getPost() {
 }
 ```
 
+### Manejo de errores en `async-await`
+
+Para manejar errores en funciones con async/await de forma eficiente, se puede usar un bloque `try/catch` para manejar errores de manera sincrona.
+
+```jsx
+async function myAsyncFunction() {
+  try {
+    const value = await promise;
+    console.log(value);
+  } catch (error) {
+    console.error(error);
+  }
+}
+```
+
 ---
 
 ### Callbacks
@@ -1568,27 +1585,6 @@ doSomething(function(result) {
 
 ---
 
-### Promises, Callbacks y Async-await
-
-- **Callbacks:** Es una funcion que se pasa como argumento a otra funcion y se invoca dentro de la funcion externa para completar alguna accion. Se usa para manejar operaciones asincronicas.
-- **Promises:** Son una buena forma de manejar operaciones asincronicas. Puede tener 3 estados, `Pending`, `Fulfilled` y `Rejected`. Son utiles cuando hay que manejar mas de una operacion asincronica una despues de la otra, para eso se puede usar **Promise Chaining** usando then() y catch() para el manejo de cada una.
-- **Async Await:** Es una forma de escribir promises de manera mas limpia. Se usa para escribir codigo asincronico de manera sincronica. Se usa con la palabra `async` antes de la funcion y `await` antes de la promesa.
-
-Sus ventajas son:
-
-- **Callbacks:** Son simples y faciles de entender.
-- **Promises:** Son mas faciles de leer y entender que los callbacks.
-- **Async Await:** Es la forma mas limpia de escribir codigo asincronico.
-
-Y sus desventajas son:
-
-- **Callbacks:** Puede llevar a un Callback Hell.
-- **Promises:** Puede ser complicado de entender.
-- **Async Await:** No maneja errores de manera eficiente.
-
-El mas usado es **Promises** por su facilidad de lectura y manejo de errores.
-
----
 
 ### Fetch API
 
@@ -1614,22 +1610,7 @@ async function fetchData() {
 }
 ```
 
----
 
-### Â¿CÃ³mo manejarÃ­as errores en funciones con async/await de forma eficiente?
-
-Para manejar errores en funciones con async/await de forma eficiente, se puede usar un bloque `try/catch` para manejar errores de manera sincrona.
-
-```jsx
-async function myAsyncFunction() {
-  try {
-    const value = await promise;
-    console.log(value);
-  } catch (error) {
-    console.error(error);
-  }
-}
-```
 
 
 
